@@ -22,8 +22,9 @@ result, and adapts future sessions to the user's weak areas.
 
 - No standalone quiz app / auto-scoring program. Grading is qualitative and
   done by Claude.
-- No build system or unit tests for the snippets — they are reading material,
-  not a compiled deliverable.
+- No unit tests or test framework for the snippets — they are reading material,
+  not a tested deliverable. (A minimal Bazel build *does* exist so snippets are
+  runnable; see "Build setup" below.)
 - No Java / Python content yet. Their top-level folders exist as placeholders so
   they slot in later without restructuring.
 
@@ -50,13 +51,16 @@ result, and adapts future sessions to the user's weak areas.
 ```
 
 The "engine" is three project-level slash commands in `.claude/commands/`.
-No application code is built.
+No application code is built; the only build is a thin Bazel wrapper that makes
+each snippet runnable (see "Build setup").
 
 ## Repo structure
 
 ```
 reading-code/
 ├── README.md                      # purpose + how to use the commands
+├── MODULE.bazel                   # minimal bzlmod root (rules_cc dep)
+├── tools/snippet.bzl              # cc_snippet() macro wrapping cc_binary
 ├── .claude/commands/
 │   ├── cpp-assess.md              # one-time baseline assessment
 │   ├── cpp-quiz.md                # weekly adaptive quiz
@@ -112,8 +116,16 @@ hidden until grading:
 ```
 cpp/snippets/07-memory-management/0001-object-pool-recycle/
 ├── code.cpp     # the snippet the user reads (may contain deliberate flaws)
-└── answer.md    # model analysis across the 4 lenses + intended flaws + fixes
+├── answer.md    # model analysis across the 4 lenses + intended flaws + fixes
+└── BUILD.bazel  # cc_snippet(name = "0001-object-pool-recycle")
 ```
+
+`code.cpp` must **compile and run** under `bazel build //...` — the deliberate
+flaws are logic / performance / runtime / style, never build breaks. Lessons
+whose point *is* a compile error live in an excluded
+`cpp/snippets/<category>/_noncompiling/` folder so the default build stays green.
+Snippet files are **never auto-formatted or linted** (style can itself be the
+flaw under review); `clang-format` / `clang-tidy` are manual-only.
 
 `answer.md` structure:
 
@@ -181,10 +193,28 @@ as the user advances (and the library grows over time either way).
 Open question for the user: is ~18 seed snippets the right starting amount, or
 start even smaller (e.g. 1 per category for Tiers 1–3)?
 
-## Build / test note
+## Build setup
 
-Per global preferences, C++ work normally uses Bazel. This repo is an exception:
-the snippets are reading material, not a compiled project, so no Bazel build or
-test target is introduced. If snippets later need to be guaranteed-compilable,
-a lightweight compile-check can be added then.
+A deliberately minimal Bazel setup makes each snippet runnable so the learner
+can execute code and observe behaviour, not just read it:
+
+- `MODULE.bazel` — bzlmod root with a single `rules_cc` dependency.
+- `tools/snippet.bzl` — a `cc_snippet(name)` macro that wraps `cc_binary`
+  with `srcs = ["code.cpp"]` and a fixed C++ standard, so each snippet's
+  `BUILD.bazel` is a one-liner.
+- `bazel build //...` builds every snippet; `bazel run //cpp/snippets/<cat>/<id>:<id>`
+  runs one.
+
+Constraints (enforced via @.claude/rules/snippet-authoring.md):
+
+- Snippets must compile and run — flaws are logic / performance / runtime /
+  style, not build errors. `bazel build //...` is kept green.
+- Compile-error lessons go in `cpp/snippets/<category>/_noncompiling/`, excluded
+  from the default build.
+- **No auto-format / auto-lint** on snippet files — formatters would erase the
+  very flaws being taught. `clang-format` / `clang-tidy` are manual-only.
+
+There is no unit-test framework: snippets are reading material, and the slash
+commands are markdown, not compiled code. "Verification" of a snippet is simply
+that it builds and runs.
 ```
