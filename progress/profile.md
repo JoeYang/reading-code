@@ -39,3 +39,11 @@ _(lowest cells first; first /cpp-quiz should target these)_
 7. Not yet assessed at all: 01, 03, 04, 05, 07, 08, 11, 12, 14, 16, 17.
 
 Strengths to maintain: concurrency correctness (10), order-book/performance design (15-performance = 4).
+
+## Learning progression (buckets studied per concept)
+
+Marked by /cpp-learn. Legend: ✓ studied (date) · blank = not yet.
+
+| topic | concept | a-basics | b-advanced | c-smells | d-bugs (quizzed) |
+|---|---|---|---|---|---|
+| 02-data-structures | 0001-iterator-invalidation |  |  |  |  |
