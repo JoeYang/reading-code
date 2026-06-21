@@ -21,7 +21,7 @@ int lookup(int key) {
     }
 
     // Not found: signal via exception.
-    throw std::runtime_error("key not found");   // leaks `scratch`!
+    throw std::runtime_error("key not found");   // not found
 }
 
 int main() {

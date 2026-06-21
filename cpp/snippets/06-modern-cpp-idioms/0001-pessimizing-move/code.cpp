@@ -6,7 +6,7 @@
 std::vector<int> make_data(int n) {
     std::vector<int> result(n);
     std::iota(result.begin(), result.end(), 0);
-    return std::move(result);   // explicit move — looks helpful
+    return std::move(result);   // explicit move on return
 }
 
 int main() {
