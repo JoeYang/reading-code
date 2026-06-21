@@ -1,0 +1,3 @@
+load("//tools:snippet.bzl", "cc_snippet")
+
+cc_snippet(name = "0001-dangling-reference-return")

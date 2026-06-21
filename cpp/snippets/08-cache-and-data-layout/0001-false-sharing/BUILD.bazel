@@ -1,0 +1,7 @@
+load("//tools:snippet.bzl", "cc_snippet")
+
+cc_snippet(
+    name = "0001-false-sharing",
+    copts = ["-pthread"],
+    linkopts = ["-pthread"],
+)

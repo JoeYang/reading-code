@@ -144,7 +144,7 @@ flaw under review); `clang-format` / `clang-tidy` are manual-only.
 ## Suggested improvements
 ```
 
-A generated `cpp/snippets/index.md` lists every snippet as a row of
+A hand-maintained `cpp/snippets/index.md` lists every snippet as a row of
 `id | category | difficulty | lenses-tested | title` so the commands can select
 snippets adaptively without scanning every file.
 
