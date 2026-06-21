@@ -1,25 +1,25 @@
 # Snippet Index
 
-Hand-maintained catalog — the selection source for /cpp-assess and /cpp-quiz.
-Update this table whenever a snippet is added or removed. Columns:
-`id | category | difficulty | lenses-tested | title`
+Hand-maintained catalog — the selection source for /cpp-learn, /cpp-assess and
+/cpp-quiz. Update this table whenever a snippet is added or removed. Columns:
+`topic | concept | bucket | difficulty | lenses-tested | title`
 
-| id | category | difficulty | lenses-tested | title |
-|---|---|---|---|---|
-| 01/0001 | 01-syntax | 2 | correctness, error-and-side-effects | dangling-reference-return |
-| 02/0001 | 02-data-structures | 3 | correctness, error-and-side-effects | iterator-invalidation |
-| 03/0001 | 03-design-patterns | 3 | performance, clarity | virtual-on-hot-path |
-| 04/0001 | 04-advanced-cpp | 3 | correctness, error-and-side-effects | rule-of-three-double-free |
-| 05/0001 | 05-templates-metaprogramming | 2 | performance, clarity | template-by-value-copy |
-| 06/0001 | 06-modern-cpp-idioms | 2 | performance, clarity | pessimizing-move |
-| 07/0001 | 07-memory-management | 3 | performance, error-and-side-effects | heap-alloc-in-loop |
-| 08/0001 | 08-cache-and-data-layout | 4 | performance, correctness | false-sharing |
-| 09/0001 | 09-cpu-and-codegen | 3 | performance, clarity | unpredictable-branch |
-| 10/0001 | 10-atomics-memory-model | 4 | correctness, performance | relaxed-publish |
-| 11/0001 | 11-lock-free | 4 | correctness, performance | spsc-nonatomic-index |
-| 12/0001 | 12-networking-kernel-bypass | 3 | correctness, error-and-side-effects | partial-recv |
-| 13/0001 | 13-wire-protocols-parsing | 4 | correctness, error-and-side-effects | reinterpret-header |
-| 14/0001 | 14-time-and-measurement | 2 | correctness, clarity | wrong-clock |
-| 15/0001 | 15-trading-components | 3 | correctness, performance | double-price-bestbid |
-| 16/0001 | 16-error-and-side-effects | 3 | error-and-side-effects, performance | exception-control-flow |
-| 17/0001 | 17-undefined-behavior | 3 | correctness, clarity | signed-overflow |
+| topic | concept | bucket | difficulty | lenses-tested | title |
+|---|---|---|---|---|---|
+| 01-syntax | 0001-dangling-reference-return | d-bugs | 2 | correctness, error-and-side-effects | dangling-reference-return |
+| 02-data-structures | 0001-iterator-invalidation | d-bugs | 3 | correctness, error-and-side-effects | iterator-invalidation |
+| 03-design-patterns | 0001-virtual-on-hot-path | d-bugs | 3 | performance, clarity | virtual-on-hot-path |
+| 04-advanced-cpp | 0001-rule-of-three-double-free | d-bugs | 3 | correctness, error-and-side-effects | rule-of-three-double-free |
+| 05-templates-metaprogramming | 0001-template-by-value-copy | d-bugs | 2 | performance, clarity | template-by-value-copy |
+| 06-modern-cpp-idioms | 0001-pessimizing-move | d-bugs | 2 | performance, clarity | pessimizing-move |
+| 07-memory-management | 0001-heap-alloc-in-loop | d-bugs | 3 | performance, error-and-side-effects | heap-alloc-in-loop |
+| 08-cache-and-data-layout | 0001-false-sharing | d-bugs | 4 | performance, correctness | false-sharing |
+| 09-cpu-and-codegen | 0001-unpredictable-branch | d-bugs | 3 | performance, clarity | unpredictable-branch |
+| 10-atomics-memory-model | 0001-relaxed-publish | d-bugs | 4 | correctness, performance | relaxed-publish |
+| 11-lock-free | 0001-spsc-nonatomic-index | d-bugs | 4 | correctness, performance | spsc-nonatomic-index |
+| 12-networking-kernel-bypass | 0001-partial-recv | d-bugs | 3 | correctness, error-and-side-effects | partial-recv |
+| 13-wire-protocols-parsing | 0001-reinterpret-header | d-bugs | 4 | correctness, error-and-side-effects | reinterpret-header |
+| 14-time-and-measurement | 0001-wrong-clock | d-bugs | 2 | correctness, clarity | wrong-clock |
+| 15-trading-components | 0001-double-price-bestbid | d-bugs | 3 | correctness, performance | double-price-bestbid |
+| 16-error-and-side-effects | 0001-exception-control-flow | d-bugs | 3 | error-and-side-effects, performance | exception-control-flow |
+| 17-undefined-behavior | 0001-signed-overflow | d-bugs | 3 | correctness, clarity | signed-overflow |
