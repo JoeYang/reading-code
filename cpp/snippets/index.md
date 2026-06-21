@@ -8,6 +8,9 @@ Hand-maintained catalog — the selection source for /cpp-learn, /cpp-assess and
 |---|---|---|---|---|---|
 | 01-syntax | 0001-dangling-reference-return | d-bugs | 2 | correctness, error-and-side-effects | dangling-reference-return |
 | 02-data-structures | 0001-iterator-invalidation | d-bugs | 3 | correctness, error-and-side-effects | iterator-invalidation |
+| 02-data-structures | 0001-iterator-invalidation | a-basics | 1 | clarity | vector-basics |
+| 02-data-structures | 0001-iterator-invalidation | b-advanced | 2 | performance, clarity | vector-reserve-emplace |
+| 02-data-structures | 0001-iterator-invalidation | c-smells | 2 | performance | known-size-no-reserve |
 | 03-design-patterns | 0001-virtual-on-hot-path | d-bugs | 3 | performance, clarity | virtual-on-hot-path |
 | 04-advanced-cpp | 0001-rule-of-three-double-free | d-bugs | 3 | correctness, error-and-side-effects | rule-of-three-double-free |
 | 05-templates-metaprogramming | 0001-template-by-value-copy | d-bugs | 2 | performance, clarity | template-by-value-copy |
