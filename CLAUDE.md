@@ -13,7 +13,7 @@ See @.claude/rules/snippet-authoring.md.
 | Action | Command |
 |---|---|
 | Build all snippets | `bazel build //...` |
-| Run one snippet | `bazel run //cpp/snippets/<category>/<id>:<id>` |
+| Run one snippet | `bazel run //cpp/snippets/<category>/<concept>/<bucket>:<name>` |
 | Format (manual only) | `clang-format -i <file>` |
 
 > No auto-format / auto-lint: snippets carry deliberate flaws. Never run a

@@ -19,7 +19,7 @@ quiz as the capstone.
 | Action | Command |
 |---|---|
 | Build all snippets | `bazel build //...` |
-| Run one snippet | `bazel run //cpp/snippets/<category>/<id>:<id>` |
+| Run one snippet | `bazel run //cpp/snippets/<category>/<concept>/<bucket>:<name>` |
 | Format (manual only) | `clang-format -i <file>` |
 
 > Snippets deliberately contain flaws and are never auto-formatted or linted.

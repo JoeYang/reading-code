@@ -305,8 +305,8 @@ flowchart TD
     <tbody>
       <tr>
         <td><code>push_back</code>, <code>emplace_back</code></td>
-        <td>Invalidated if it reallocates (<code>size == capacity</code>); otherwise only <code>end()</code>-region handles change.</td>
-        <td>All invalidated on reallocation; otherwise <code>end()</code> only.</td>
+        <td>All invalidated if it reallocates (<code>size == capacity</code>); otherwise existing references and pointers are unaffected.</td>
+        <td>All invalidated on reallocation; otherwise only <code>end()</code> changes.</td>
       </tr>
       <tr>
         <td><code>insert</code>, <code>emplace</code></td>
