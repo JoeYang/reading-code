@@ -57,12 +57,15 @@ For every concept dir under `cpp/snippets/<NN-topic>/<NNNN-slug>/` that directly
 ```bash
 cd /home/joeyang/research/reading-code
 for d in cpp/snippets/[0-9]*/0001-*/; do
+  [ -f "$d/code.cpp" ] || continue   # guard: only concept dirs that still hold a snippet
   mkdir -p "$d/d-bugs"
   git mv "$d/code.cpp"     "$d/d-bugs/code.cpp"
   git mv "$d/answer.md"    "$d/d-bugs/answer.md"
   git mv "$d/BUILD.bazel"  "$d/d-bugs/BUILD.bazel"
 done
 ```
+
+The `[ -f "$d/code.cpp" ] || continue` guard makes the loop idempotent and safe to re-run: once a snippet has moved into `d-bugs/`, its concept dir no longer contains `code.cpp` directly, so the loop skips it (and never descends into later-added `a-basics/` etc.).
 
 Note: `BUILD.bazel` content is unchanged — `load("//tools:snippet.bzl", ...)` is an absolute label, and `srcs` defaults to `code.cpp` which now sits next to the BUILD file inside `d-bugs/`. The Bazel package simply moves down one level.
 
@@ -108,7 +111,7 @@ Hand-maintained catalog — the selection source for /cpp-learn, /cpp-assess and
 - [ ] **Step 5: Commit the migration**
 
 ```bash
-git add -A cpp/snippets/
+git add cpp/snippets/
 git commit -m "refactor(snippets): migrate 17 snippets into <concept>/d-bugs/
 
 Concept-first 4-bucket layout. BUILD content unchanged; targets now live
@@ -213,6 +216,11 @@ Also append to its rules block:
   profile.md), suggest `/cpp-learn <topic>` first, but do not force it.
 ```
 
+Note: the spec mentions `/cpp-quiz` may *optionally* also sample `c-smells`. That
+is deferred — for this plan the quiz sources `d-bugs` only (there is no `c-smells`
+content yet except the reference concept). Sampling `c-smells` becomes worthwhile
+once `c-smells` exists broadly, in a later plan.
+
 - [ ] **Step 3: In `cpp-progress.md`**, add a step after the matrix to report progression. Insert after the "Print the ranked weaknesses" step:
 
 ```
@@ -289,15 +297,30 @@ Update the Layout block to show the concept-first 4-bucket tree (concept.html + 
 
 - [ ] **Step 2: In `CLAUDE.md`**, update the "Interaction model" table to add `/cpp-learn` (first row) and note the 4-bucket structure; update the Architecture bullet for snippets to: "`cpp/snippets/<topic>/<concept>/{a-basics,b-advanced,c-smells,d-bugs}/` — each concept has a `concept.html` (Axiom+Mermaid) plus four buckets; `a/b/c` carry visible `notes.md`, `d-bugs` carries hidden `answer.md`."
 
-- [ ] **Step 3: Verify docs build nothing / no stale claims**
+- [ ] **Step 3: Add the `notes.md` convention to `.claude/rules/snippet-authoring.md`** — append a short section so future authors know the new file type:
+
+```markdown
+
+## notes.md (a/b/c buckets)
+`a-basics`, `b-advanced`, and `c-smells` snippets carry a `notes.md` instead of
+an `answer.md`. Unlike `answer.md`, `notes.md` is **teaching material and is
+shown to the learner** during `/cpp-learn`. It states: what the code does, the
+key concept(s), what to observe when run, and (for `c-smells`) the smell + the
+better way. Only `d-bugs` keeps a hidden `answer.md`.
+```
+
+- [ ] **Step 4: Verify docs reframed / no stale claims**
 
 Run: `grep -n "cpp-learn" README.md CLAUDE.md`
 Expected: both mention `/cpp-learn`.
 
-- [ ] **Step 4: Commit**
+Run: `grep -n "notes.md" .claude/rules/snippet-authoring.md`
+Expected: the new notes.md section is present.
+
+- [ ] **Step 5: Commit**
 
 ```bash
-git add README.md CLAUDE.md
+git add README.md CLAUDE.md .claude/rules/snippet-authoring.md
 git commit -m "docs: reframe to interactive read-run-then-quiz learning path
 
 Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
@@ -307,9 +330,11 @@ Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 
 ### Task 6: Reference concept — `concept.html` (Axiom + Mermaid)
 
-**Files:** Create `cpp/snippets/02-data-structures/0001-iterator-invalidation/concept.html`.
+**Files:** Create `cpp/snippets/vendor/mermaid.min.js` (vendored once, shared) and `cpp/snippets/02-data-structures/0001-iterator-invalidation/concept.html`.
 
-- [ ] **Step 1: Invoke the `axiom-style` skill** to author the page in the Axiom design language. The page is a self-contained single HTML file explaining "`std::vector` storage growth & reference/iterator validity."
+Note: neither file is a Bazel source — the concept dir has no `BUILD.bazel` (only its `d-bugs/` subdir does), so `concept.html` and the vendored JS are plain data files opened in a browser. They will not appear in `bazel build //...`; that is expected.
+
+- [ ] **Step 1: Invoke the `axiom-style` skill** to author the page in the Axiom design language. The page is a single HTML reading page (one concept) explaining "`std::vector` storage growth & reference/iterator validity," rendered offline.
 
 - [ ] **Step 2: Author `concept.html`** with these sections (Axiom styling: warm paper, indigo accent, serif display + sans body, hairline borders, no gradients, no emoji):
   1. Title + one-paragraph intro: what a `std::vector` is (contiguous, owns a heap buffer with size ≤ capacity).
@@ -318,20 +343,42 @@ Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
   4. "Validity rules" — which operations invalidate references/pointers/iterators (push_back, insert, resize, reserve), and that values/indices survive.
   5. "Reading checklist" — questions to ask when reading vector code.
 
-- [ ] **Step 3: Vendor Mermaid for offline use** — inline the Mermaid library (or a vendored copy) in the HTML so it renders with no network. Initialize with a config consistent with Axiom (neutral theme, indigo accent where configurable).
+- [ ] **Step 3: Vendor Mermaid once for offline use** — download the Mermaid minified bundle to a single shared location so concept pages stay small (the bundle is committed once, not inlined per page):
 
-- [ ] **Step 4: Verify it is self-contained and renders offline**
+```bash
+cd /home/joeyang/research/reading-code
+mkdir -p cpp/snippets/vendor
+# fetch a pinned Mermaid version (example v11); if offline already vendored, skip.
+curl -fsSL https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js \
+  -o cpp/snippets/vendor/mermaid.min.js
+test -s cpp/snippets/vendor/mermaid.min.js && echo "vendored mermaid OK"
+```
+In `concept.html`, reference it by **relative path** (no network at view time):
+`<script src="../../vendor/mermaid.min.js"></script>` then
+`mermaid.initialize({ startOnLoad: true, theme: "neutral" });` and put diagrams in
+`<pre class="mermaid">…</pre>` blocks. (The curl is the only network use, at
+*authoring* time; the rendered page loads Mermaid from the local relative path.)
 
-Run: `grep -ci "mermaid" cpp/snippets/02-data-structures/0001-iterator-invalidation/concept.html`
-Expected: ≥ 1 (Mermaid present). Manually confirm: open the file in a browser with the network disabled; the diagram renders and Axiom styling is applied. Confirm there is no `http`/CDN `<script src=...>` pulling Mermaid from the network (it must be vendored/inlined).
+- [ ] **Step 4: Verify it renders offline with no network dependency**
 
-Run: `grep -n 'src="http' cpp/snippets/02-data-structures/0001-iterator-invalidation/concept.html`
-Expected: no external script/style URLs for Mermaid (no output, or only intentional offline-safe references).
+Run: `grep -n 'mermaid' cpp/snippets/02-data-structures/0001-iterator-invalidation/concept.html`
+Expected: a `<script src="../../vendor/mermaid.min.js">` reference and at least one `class="mermaid"` block.
+
+Run (must produce NO output — catches CDNs and protocol-relative URLs):
+```bash
+grep -nE 'src="https?:|src="//|cdn|unpkg|jsdelivr|cloudflare|googleapis' \
+  cpp/snippets/02-data-structures/0001-iterator-invalidation/concept.html
+```
+Expected: no matches (the page pulls nothing from the network at view time).
+
+Manually confirm: open the file in a browser with networking disabled — the
+Mermaid diagram renders and Axiom styling (warm paper, indigo accent, serif
+display) is applied.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add cpp/snippets/02-data-structures/0001-iterator-invalidation/concept.html
+git add cpp/snippets/vendor/mermaid.min.js cpp/snippets/02-data-structures/0001-iterator-invalidation/concept.html
 git commit -m "docs(concept): add Axiom+Mermaid concept page for vector references
 
 Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
@@ -601,10 +648,15 @@ Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 - [ ] **Step 2: Full build green**
 
 Run: `bazel build //...`
-Expected: `Build completed successfully`, 20 targets (17 d-bugs + a/b/c of the reference concept).
+Expected: `Build completed successfully`.
 
-Run: `bazel query 'kind("cc_binary", //...)' | wc -l`
-Expected: `20`.
+Verify the target shape rather than a brittle total (robust to future additions):
+```bash
+bazel query 'kind("cc_binary", //...)' > /tmp/targets.txt
+grep -c '/d-bugs:' /tmp/targets.txt          # expect 17
+grep -cE '/a-basics:|/b-advanced:|/c-smells:' /tmp/targets.txt   # expect 3 (reference concept)
+```
+Expected: 17 d-bugs targets, 3 a/b/c targets for the reference concept.
 
 - [ ] **Step 3: Smoke-test the reference concept end-to-end**
 
@@ -654,5 +706,5 @@ Co-Authored-By: Claude Opus 4.8 (1M context) <noreply@anthropic.com>"
 
 **Placeholder scan:** No TBD/"handle edge cases". All code steps show full code; notes.md and command bodies are given verbatim. `concept.html` is specified by required sections + offline/Mermaid verification rather than full HTML, because it is authored via the `axiom-style` skill (the skill supplies the markup/styling; the content sections and the self-contained/offline checks are concrete).
 
-**Type/name consistency:** Bucket dir names (`a-basics`, `b-advanced`, `c-smells`, `d-bugs`) and `cc_snippet` target names match across Tasks 1–10. Target label pattern `//cpp/snippets/<topic>/<concept>/<bucket>:<name>` is consistent in every run command. Index columns (`topic | concept | bucket | difficulty | lenses-tested | title`) match between Task 1 and Task 10. The EMA rule (`0.4*score + 0.6*old`) in `/cpp-learn` (Task 2) matches the existing `/cpp-quiz` convention.
+**Type/name consistency:** Bucket dir names (`a-basics`, `b-advanced`, `c-smells`, `d-bugs`) and `cc_snippet` target names match across Tasks 1–10. Hyphenated target names (`name = "a-basics"`) are valid Bazel labels, so `//…/a-basics:a-basics` resolves. Target label pattern `//cpp/snippets/<topic>/<concept>/<bucket>:<name>` is consistent in every run command. Index columns (`topic | concept | bucket | difficulty | lenses-tested | title`) match between Task 1 and Task 10. The EMA rule (`0.4*score + 0.6*old`) in `/cpp-learn` (Task 2) matches the existing `/cpp-quiz` convention.
 ```
