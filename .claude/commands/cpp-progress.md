@@ -9,8 +9,11 @@ Steps:
    tell the user to run `/cpp-assess` first and stop.
 2. Print the category × lens matrix.
 3. Print the ranked weaknesses (lowest cells first).
-4. Show the trend: report `quiz_count` from `profile.md`, and (if any) the dates
+4. Print the **progression tracker**: for each topic, which concepts and which
+   a/b/c buckets have been studied (from the progression section of profile.md),
+   and how many concepts remain unread.
+5. Show the trend: report `quiz_count` from `profile.md`, and (if any) the dates
    of the first and most recent files in `progress/sessions/`.
-5. State `last_quiz` and `next_due`, and whether a quiz is currently due/overdue
+6. State `last_quiz` and `next_due`, and whether a quiz is currently due/overdue
    relative to today's date (from context).
-6. Recommend what to focus on next.
+7. Recommend what to focus on next.

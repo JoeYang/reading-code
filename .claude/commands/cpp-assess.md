@@ -12,8 +12,10 @@ Steps:
 1. Read `progress/profile.md`. If `baseline_done` is already `true`, warn the user
    that re-running will overwrite their baseline and reset the matrix, and ask them
    to confirm before continuing. If they decline, stop.
-2. Read `cpp/snippets/index.md`. Select ~6 snippets spread across the 6 tiers and a
-   range of difficulties (do not do all 17 — keep the baseline ~20–30 min).
+2. Read `cpp/snippets/index.md`. Select ~6 snippets with `bucket = d-bugs`,
+   spread across the 6 tiers and a range of difficulties (do not do all 17 —
+   keep the baseline ~20–30 min). Show each snippet from its
+   `<topic>/<concept>/d-bugs/code.cpp` path.
 3. For each selected snippet, in order:
    a. Show the user the contents of that snippet's `code.cpp` (only the code).
    b. Ask them to analyze it across the four lenses: correctness, clarity,

@@ -41,3 +41,10 @@ section may claim an issue the code doesn't actually have.
 After adding / removing snippets, update `cpp/snippets/index.md`
 (`id | category | difficulty | lenses-tested | title`) so `/cpp-quiz` can select
 adaptively.
+
+## notes.md (a/b/c buckets)
+`a-basics`, `b-advanced`, and `c-smells` snippets carry a `notes.md` instead of
+an `answer.md`. Unlike `answer.md`, `notes.md` is **teaching material and is
+shown to the learner** during `/cpp-learn`. It states: what the code does, the
+key concept(s), what to observe when run, and (for `c-smells`) the smell + the
+better way. Only `d-bugs` keeps a hidden `answer.md`.

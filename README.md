@@ -1,25 +1,25 @@
 # reading-code
 
-An interactive, Claude-in-the-loop trainer for learning to **read** low-latency
-/ HFT C++ trading code. You read deliberately-flawed snippets and reason across
-four lenses — **correctness, clarity, performance, error & side-effects** —
-then Claude grades your analysis against a hidden answer key and tracks your
-progress over time.
+An interactive, Claude-in-the-loop path for learning to **read** low-latency
+/ HFT C++ trading code — read an illustrated concept page, then read and run
+progressively trickier code (basics → advanced → smells), with a bug-finding
+quiz as the capstone.
 
 ## How it works
 
 | Command | Purpose |
 |---|---|
-| `/cpp-assess` | One-time baseline assessment; seeds the skill matrix |
-| `/cpp-quiz` | Weekly adaptive session targeting weak areas |
-| `/cpp-progress` | Report skill matrix, weaknesses, and next-due date |
+| `/cpp-learn <topic>` | Guided read-and-run walkthrough: concept page → basics → advanced → smells, then an optional quiz |
+| `/cpp-assess` | One-time baseline across tiers (samples the d-bugs bank) |
+| `/cpp-quiz` | Capstone quiz targeting weak areas (samples d-bugs) |
+| `/cpp-progress` | Skill matrix, weaknesses, and learning progression |
 
 ## Build / run
 
 | Action | Command |
 |---|---|
 | Build all snippets | `bazel build //...` |
-| Run one snippet | `bazel run //cpp/snippets/<category>/<id>:<id>` |
+| Run one snippet | `bazel run //cpp/snippets/<category>/<concept>/<bucket>:<name>` |
 | Format (manual only) | `clang-format -i <file>` |
 
 > Snippets deliberately contain flaws and are never auto-formatted or linted.
@@ -27,11 +27,20 @@ progress over time.
 ## Layout
 
 ```
-cpp/snippets/01..17/   curriculum — one directory per category (17 total)
-  <id-slug>/
-    code.cpp           the snippet you read (may contain deliberate flaws)
-    answer.md          hidden model answer — not shown before grading
-    BUILD.bazel        cc_snippet() macro wrapping cc_binary
+cpp/snippets/<NN-topic>/<NNNN-slug>/
+  concept.html         illustrated concept page (Axiom + Mermaid; open in browser)
+  a-basics/            clean, correct basic usage
+    code.cpp           the snippet you read and run
+    notes.md           visible teaching notes (what to observe)
+    BUILD.bazel
+  b-advanced/          idiomatic, more complex usage
+    code.cpp, notes.md, BUILD.bazel
+  c-smells/            code that runs but has a smell or anti-pattern
+    code.cpp, notes.md, BUILD.bazel
+  d-bugs/              deliberately-flawed snippet — the quiz capstone
+    code.cpp           read and analyze before grading
+    answer.md          hidden model answer — NEVER shown before grading
+    BUILD.bazel
 
 cpp/snippets/index.md  hand-maintained catalog for adaptive snippet selection
 progress/              skill matrix (profile.md) + per-session logs

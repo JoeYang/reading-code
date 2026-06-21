@@ -13,7 +13,7 @@ See @.claude/rules/snippet-authoring.md.
 | Action | Command |
 |---|---|
 | Build all snippets | `bazel build //...` |
-| Run one snippet | `bazel run //cpp/snippets/<category>/<id>:<id>` |
+| Run one snippet | `bazel run //cpp/snippets/<category>/<concept>/<bucket>:<name>` |
 | Format (manual only) | `clang-format -i <file>` |
 
 > No auto-format / auto-lint: snippets carry deliberate flaws. Never run a
@@ -23,18 +23,18 @@ See @.claude/rules/snippet-authoring.md.
 
 | Command | Purpose |
 |---|---|
-| `/cpp-assess` | One-time baseline assessment; seeds the skill matrix |
-| `/cpp-quiz` | Weekly adaptive session targeting weak areas |
-| `/cpp-progress` | Report skill matrix, weaknesses, and next-due date |
+| `/cpp-learn <topic>` | Guided read-and-run walkthrough: concept page → basics → advanced → smells, then optional quiz |
+| `/cpp-assess` | One-time baseline across tiers (samples the d-bugs bank) |
+| `/cpp-quiz` | Capstone quiz targeting weak areas (samples d-bugs); suggests `/cpp-learn` for unstudied concepts |
+| `/cpp-progress` | Skill matrix, weaknesses, and learning progression |
 
 (Commands live in `.claude/commands/`; created during implementation.)
 
 ## Architecture
 
-- `cpp/snippets/01..17/` — curriculum, one dir per category (6 tiers)
-- each snippet: `code.cpp` (read) + `answer.md` (hidden model answer)
-- `cpp/snippets/index.md` — generated catalog for adaptive selection
-- `progress/` — `profile.md` (skill matrix), `assessment/`, `sessions/`
+- `cpp/snippets/<topic>/<concept>/{a-basics,b-advanced,c-smells,d-bugs}/` — each concept has a `concept.html` (Axiom+Mermaid) plus four buckets; `a/b/c` carry visible `notes.md`, `d-bugs` carries hidden `answer.md`
+- `cpp/snippets/index.md` — hand-maintained catalog for adaptive selection
+- `progress/` — `profile.md` (skill matrix + progression tracker), `assessment/`, `sessions/`
 - `java/`, `python/` — placeholders for later
 - `docs/superpowers/specs/` — design docs
 
