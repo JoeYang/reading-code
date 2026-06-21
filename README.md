@@ -33,7 +33,7 @@ cpp/snippets/01..17/   curriculum — one directory per category (17 total)
     answer.md          hidden model answer — not shown before grading
     BUILD.bazel        cc_snippet() macro wrapping cc_binary
 
-cpp/snippets/index.md  generated catalog for adaptive snippet selection
+cpp/snippets/index.md  hand-maintained catalog for adaptive snippet selection
 progress/              skill matrix (profile.md) + per-session logs
 java/                  placeholder — curriculum not built yet
 python/                placeholder — curriculum not built yet
