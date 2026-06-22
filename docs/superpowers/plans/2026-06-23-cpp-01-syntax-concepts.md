@@ -379,7 +379,7 @@ with the concept renamed, and add three buckets:
 | 01-syntax | 0002-references-vs-pointers | a-basics | 1 | clarity | reference-alias-vs-pointer |
 | 01-syntax | 0002-references-vs-pointers | b-advanced | 2 | performance, clarity | const-ref-and-lifetime |
 | 01-syntax | 0002-references-vs-pointers | c-smells | 2 | clarity | pointer-where-reference-fits |
-| 01-syntax | 0002-references-vs-pointers | d-bugs | 2 | correctness, error-and-side-effects | dangling-reference-return |
+| 01-syntax | 0002-references-vs-pointers | d-bugs | 2 | correctness, clarity, error-and-side-effects | dangling-reference-return |
 ```
 
 - [ ] **Step 14: Verify build + run**
