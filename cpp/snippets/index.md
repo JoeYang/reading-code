@@ -6,6 +6,10 @@ Hand-maintained catalog — the selection source for /cpp-learn, /cpp-assess and
 
 | topic | concept | bucket | difficulty | lenses-tested | title |
 |---|---|---|---|---|---|
+| 01-syntax | 0001-declaration-grammar | a-basics | 1 | clarity | simple-declarations |
+| 01-syntax | 0001-declaration-grammar | b-advanced | 2 | clarity | function-and-member-pointers |
+| 01-syntax | 0001-declaration-grammar | c-smells | 2 | clarity | multi-declarator-pointer-trap |
+| 01-syntax | 0001-declaration-grammar | d-bugs | 2 | correctness, clarity | multi-declarator-lost-update |
 | 01-syntax | 0001-dangling-reference-return | d-bugs | 2 | correctness, error-and-side-effects | dangling-reference-return |
 | 02-data-structures | 0001-iterator-invalidation | d-bugs | 3 | correctness, error-and-side-effects | iterator-invalidation |
 | 02-data-structures | 0001-iterator-invalidation | a-basics | 1 | clarity | vector-basics |

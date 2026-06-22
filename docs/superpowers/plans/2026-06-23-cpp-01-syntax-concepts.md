@@ -62,6 +62,18 @@ CDN Mermaid URL — the relative vendor path keeps it offline. The vendor path i
 **Never** auto-format or lint any snippet file. **Never** put flaw-revealing
 comments in `a/b/c`. **Never** put `answer.md` content in a visible file.
 
+**d-bugs comment discipline (IMPORTANT):** `d-bugs/code.cpp` is a quiz the
+learner reasons about *before* seeing `answer.md`. Its comments must describe
+**intent only** — never name the flaw, its mechanism, or the "expected" correct
+output. A neutral nudge on the risky line (e.g. `// read this carefully`) is
+fine; `// actually edits a local copy` or `// 102 (expected 101)` is a reveal
+and is banned. Inline `// value`-style output comments that would expose the
+wrong result must be dropped from d-bugs (they are fine in a/b/c).
+
+**Mermaid dialect:** every `concept.html` uses the modern `flowchart` keyword
+(e.g. `flowchart LR`, `flowchart TD`), matching the 02 reference — not the
+legacy `graph` keyword.
+
 ---
 
 ## File Structure
