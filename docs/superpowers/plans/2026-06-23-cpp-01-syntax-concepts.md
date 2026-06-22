@@ -372,7 +372,7 @@ with the concept renamed, and add three buckets:
 
 - [ ] **Step 14: Verify build + run**
 Run: `bazel build //cpp/snippets/01-syntax/0002-references-vs-pointers/...`  → 4 targets build.
-`a-basics` → `x = 20 ... np is null: 1`; `b-advanced` → `name = Alice / tmp = Bob! / len = 7`; `c-smells` → `balance = 150 / balance = 175`; `d-bugs:0002-references-vs-pointers` → prints `Hello, world!` (the migrated dangling-ref snippet; may vary as it is UB).
+`a-basics` → `x = 20 ... np is null: 1`; `b-advanced` → `name = Alice / tmp = Bob! / len = 7`; `c-smells` → `balance = 150 / balance = 175`. For `d-bugs:0002-references-vs-pointers` (the migrated dangling-ref snippet), only confirm it **builds and runs** — its output is undefined behavior, so do not pin an expected string; the hidden `answer.md` already documents this. Record whatever it actually prints in the commit/PR notes if useful.
 
 - [ ] **Step 15: No-leak check**
 Run: `grep -rniE "dangling|bug|flaw|wrong|broken" cpp/snippets/01-syntax/0002-references-vs-pointers/{a-basics,b-advanced}/`
@@ -618,7 +618,7 @@ int main() {
 }
 ```
 
-- [ ] **Step 8: c-smells/notes.md** — smells: (1) `std::move` on a `const` object cannot move — it falls back to a copy, so the `move` reads as an optimization that silently isn't one; (2) a `std::string&&` parameter on a non-template looks like a forwarding reference but only takes rvalues. Better way: don't `std::move` const values; use a forwarding reference (`template<class T> void f(T&&)`) only inside templates. Try: expected `copy = Dana`, `name = Dana`, `took: temp`.
+- [ ] **Step 8: c-smells/notes.md** — smells: (1) `std::move` on a `const` object does not move — the result still copies, so the `move` reads as an optimization that silently isn't one; (2) a `std::string&&` parameter on a non-template looks like a forwarding reference but only takes rvalues. Keep this at **reading level**: state *that* it copies and *how to spot it* (the object is `const`), but do NOT explain the move-constructor / overload-resolution mechanism — that "why" belongs to 04-advanced-cpp. Better way: don't `std::move` const values; use a forwarding reference (`template<class T> void f(T&&)`) only inside templates. Try: expected `copy = Dana`, `name = Dana`, `took: temp`.
 
 - [ ] **Step 9: c-smells/BUILD.bazel** — `cc_snippet(name = "c-smells")`.
 
