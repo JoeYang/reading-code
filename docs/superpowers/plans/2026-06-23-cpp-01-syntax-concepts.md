@@ -216,7 +216,7 @@ int main() {
 
 - [ ] **Step 13: concept.html** — clone the 02 shell; title "Reading C++ declarations: the right-left rule". Sections: (1) Axiom statement — "A declaration mirrors how the name is used; read it from the identifier outward." (2) the right-left/spiral rule walkthrough on `int* const p` and `int (*fp)(int,int)`. (3) the multi-declarator trap (`int* p, q;`). (4) a table mapping declaration → reading. Mermaid source (flowchart of reading `int (*fp)(int,int)`):
 ```
-graph LR
+flowchart LR
   A["fp"] --> B["(*fp): fp is a pointer"]
   B --> C["(*fp)(int,int): ...to a function taking (int,int)"]
   C --> D["int (*fp)(int,int): ...returning int"]
@@ -364,7 +364,7 @@ int main() {
 
 - [ ] **Step 12: concept.html** — clone 02 shell; title "References vs pointers". Sections: (1) Axiom — "A reference is a name for an existing object; a pointer is an object that holds an address." (2) the three differences: binding-once vs reseatable, never-null vs nullable, no-arithmetic vs arithmetic. (3) lifetime: const& extends a temporary; returning a reference to a local does not (forward-link to the d-bugs lesson). (4) a comparison table. Mermaid source:
 ```
-graph TD
+flowchart TD
   V["int x = 10"]
   R["int& r = x  (alias, fixed)"] --> V
   P["int* p = &x (reseatable)"] -->|points at| V
@@ -496,14 +496,13 @@ int main() {
 
 // Bump a "constant" limit at run time by casting away const.
 int main() {
-    const int base_limit = 100;          // a genuinely const object
+    const int base_limit = 100;
 
     int* hack = const_cast<int*>(&base_limit);
-    *hack = 250;                          // modifying a const object: undefined behavior
+    *hack = 250;                          // raise the limit
 
-    // The compiler is free to have folded base_limit as 100 wherever it is read.
-    std::cout << "base_limit = " << base_limit << '\n';  // may print 100
-    std::cout << "*hack      = " << *hack << '\n';        // may print 250
+    std::cout << "base_limit = " << base_limit << '\n';
+    std::cout << "*hack      = " << *hack << '\n';
     return 0;
 }
 ```
@@ -514,7 +513,7 @@ int main() {
 
 - [ ] **Step 13: concept.html** — clone 02 shell; title "const, constexpr, consteval, constinit". Sections: (1) Axiom — "`const` is about *immutability*; `constexpr`/`consteval` are about *when a value is computed*." (2) reading const position: ptr-to-const vs const-ptr (east/west `const`). (3) the compile-time family with a when-evaluated table (constexpr=maybe, consteval=must, constinit=compile-time init but mutable). (4) the `const_cast` UB warning. Mermaid source:
 ```
-graph TD
+flowchart TD
   C["const int x"] -->|immutable| RO["read-only object"]
   PC["const int* p"] -->|pointee const| RO
   CP["int* const p"] -->|pointer const| FIX["fixed address, writable pointee"]
@@ -642,15 +641,13 @@ int main() {
 
 // Queue a message, then log how many bytes were queued.
 int main() {
-    std::string payload = "ORDER:AAPL:100";   // 14 bytes
+    std::string payload = "ORDER:AAPL:100";
     std::vector<std::string> outbox;
 
-    outbox.push_back(std::move(payload));      // payload is moved-from here
+    outbox.push_back(std::move(payload));
 
-    // Reading payload after moving from it: the object is valid but its value
-    // is unspecified (commonly empty). The byte count logged is not reliable.
-    std::cout << "queued " << payload.size() << " bytes\n";  // often 0, not 14
-    std::cout << "stored: " << outbox.back() << '\n';        // ORDER:AAPL:100
+    std::cout << "queued " << payload.size() << " bytes\n";
+    std::cout << "stored: " << outbox.back() << '\n';
     return 0;
 }
 ```
@@ -661,7 +658,7 @@ int main() {
 
 - [ ] **Step 13: concept.html** — clone 02 shell; title "Value categories: lvalue, xvalue, prvalue". Sections: (1) Axiom — "Every expression has a type and a value category; the category decides what can bind to it." (2) the taxonomy (glvalue = lvalue ∪ xvalue; rvalue = xvalue ∪ prvalue). (3) binding rules: lvalue→`&`/`const&`; prvalue & xvalue→`&&`/`const&`; what `std::move` does (lvalue→xvalue cast). (4) a table: expression → category → what it binds. Mermaid source:
 ```
-graph TD
+flowchart TD
   E["expression"] --> G["glvalue"]
   E --> R["rvalue"]
   G --> L["lvalue (named, addressable)"]
