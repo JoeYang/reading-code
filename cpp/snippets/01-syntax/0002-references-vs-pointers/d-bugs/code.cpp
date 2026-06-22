@@ -4,7 +4,7 @@
 // Returns a greeting for the given name.
 const std::string& make_greeting(const std::string& name) {
     std::string greeting = "Hello, " + name + "!";
-    return greeting;  // returns reference to a local
+    return greeting;
 }
 
 int main() {

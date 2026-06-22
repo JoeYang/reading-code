@@ -1,7 +1,7 @@
 # Dangling reference returned from a function
 - category: 01-syntax
 - difficulty: 2
-- lenses-tested: [correctness, error-and-side-effects]
+- lenses-tested: [correctness, clarity, error-and-side-effects]
 - learning-objective: Recognize that returning a reference to a local object is undefined behavior.
 
 ## Correctness
