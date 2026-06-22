@@ -14,6 +14,10 @@ Hand-maintained catalog — the selection source for /cpp-learn, /cpp-assess and
 | 01-syntax | 0002-references-vs-pointers | b-advanced | 2 | performance, clarity | const-ref-and-lifetime |
 | 01-syntax | 0002-references-vs-pointers | c-smells | 2 | clarity | pointer-where-reference-fits |
 | 01-syntax | 0002-references-vs-pointers | d-bugs | 2 | correctness, clarity, error-and-side-effects | dangling-reference-return |
+| 01-syntax | 0003-const-constexpr | a-basics | 1 | clarity | const-and-pointer-constness |
+| 01-syntax | 0003-const-constexpr | b-advanced | 2 | performance, clarity | constexpr-consteval-constinit |
+| 01-syntax | 0003-const-constexpr | c-smells | 2 | clarity | top-level-const-and-macro |
+| 01-syntax | 0003-const-constexpr | d-bugs | 3 | correctness | const-cast-write-ub |
 | 02-data-structures | 0001-iterator-invalidation | d-bugs | 3 | correctness, error-and-side-effects | iterator-invalidation |
 | 02-data-structures | 0001-iterator-invalidation | a-basics | 1 | clarity | vector-basics |
 | 02-data-structures | 0001-iterator-invalidation | b-advanced | 2 | performance, clarity | vector-reserve-emplace |
