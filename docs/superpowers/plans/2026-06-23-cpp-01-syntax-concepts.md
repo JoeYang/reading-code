@@ -674,7 +674,7 @@ flowchart TD
 ```
 | 01-syntax | 0004-value-categories | a-basics | 2 | clarity | lvalue-vs-prvalue-binding |
 | 01-syntax | 0004-value-categories | b-advanced | 3 | clarity, performance | overload-const-ref-vs-rvalue |
-| 01-syntax | 0004-value-categories | c-smells | 2 | performance | move-on-const-copies |
+| 01-syntax | 0004-value-categories | c-smells | 2 | performance, clarity | move-on-const-copies |
 | 01-syntax | 0004-value-categories | d-bugs | 3 | correctness | use-after-move |
 ```
 
