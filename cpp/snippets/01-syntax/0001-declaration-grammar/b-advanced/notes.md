@@ -8,7 +8,7 @@ Declares a raw function pointer `fp` to `add`, then aliases the same type as
 `BinOp` for `op`. Demonstrates a trailing return type on `mul`. Declares a
 pointer-to-data-member `pm` and applies it to an `Order` object with `.*`.
 
-## Key points to observe
+## Key points to observe when you run it
 - `int (*fp)(int, int)` reads inside-out: `fp` is a pointer (`*fp`), to a
   function taking `(int, int)`, returning `int`. The parentheses around `*fp`
   are mandatory — without them `int *fp(int,int)` declares a function, not a

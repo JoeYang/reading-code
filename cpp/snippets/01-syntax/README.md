@@ -17,8 +17,8 @@ its resources?" it belongs in 04.
 | concept | status |
 |---|---|
 | 0001-declaration-grammar | available |
-| 0002-references-vs-pointers | planned |
-| 0003-const-constexpr | planned |
-| 0004-value-categories | planned |
+| 0002-references-vs-pointers | available |
+| 0003-const-constexpr | available |
+| 0004-value-categories | available |
 
 Further concepts are planned as the curriculum grows.
