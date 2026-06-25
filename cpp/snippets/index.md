@@ -6,7 +6,22 @@ Hand-maintained catalog — the selection source for /cpp-learn, /cpp-assess and
 
 | topic | concept | bucket | difficulty | lenses-tested | title |
 |---|---|---|---|---|---|
-| 01-syntax | 0001-dangling-reference-return | d-bugs | 2 | correctness, error-and-side-effects | dangling-reference-return |
+| 01-syntax | 0001-declaration-grammar | a-basics | 1 | clarity | simple-declarations |
+| 01-syntax | 0001-declaration-grammar | b-advanced | 2 | clarity | function-and-member-pointers |
+| 01-syntax | 0001-declaration-grammar | c-smells | 2 | clarity | multi-declarator-pointer-trap |
+| 01-syntax | 0001-declaration-grammar | d-bugs | 2 | correctness, clarity | multi-declarator-lost-update |
+| 01-syntax | 0002-references-vs-pointers | a-basics | 1 | clarity | reference-alias-vs-pointer |
+| 01-syntax | 0002-references-vs-pointers | b-advanced | 2 | performance, clarity | const-ref-and-lifetime |
+| 01-syntax | 0002-references-vs-pointers | c-smells | 2 | clarity | pointer-where-reference-fits |
+| 01-syntax | 0002-references-vs-pointers | d-bugs | 2 | correctness, clarity, error-and-side-effects | dangling-reference-return |
+| 01-syntax | 0003-const-constexpr | a-basics | 1 | clarity | const-and-pointer-constness |
+| 01-syntax | 0003-const-constexpr | b-advanced | 2 | performance, clarity | constexpr-consteval-constinit |
+| 01-syntax | 0003-const-constexpr | c-smells | 2 | clarity | top-level-const-and-macro |
+| 01-syntax | 0003-const-constexpr | d-bugs | 3 | correctness | const-cast-write-ub |
+| 01-syntax | 0004-value-categories | a-basics | 2 | clarity | lvalue-vs-prvalue-binding |
+| 01-syntax | 0004-value-categories | b-advanced | 3 | clarity, performance | overload-const-ref-vs-rvalue |
+| 01-syntax | 0004-value-categories | c-smells | 2 | performance, clarity | move-on-const-copies |
+| 01-syntax | 0004-value-categories | d-bugs | 3 | correctness | use-after-move |
 | 02-data-structures | 0001-iterator-invalidation | d-bugs | 3 | correctness, error-and-side-effects | iterator-invalidation |
 | 02-data-structures | 0001-iterator-invalidation | a-basics | 1 | clarity | vector-basics |
 | 02-data-structures | 0001-iterator-invalidation | b-advanced | 2 | performance, clarity | vector-reserve-emplace |
